@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTrend | Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">TechTrend</h1>
+            <nav>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+                    <li><a href="index.html">Login</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main class="container checkout-page">
+        <h2>Checkout</h2>
+        <div class="checkout-layout">
+            <section id="checkout-summary"></section>
+
+            <form id="pay-form" class="pay-form" novalidate>
+                <h3><i class="fas fa-mobile-alt"></i> Pay with M-Pesa</h3>
+                <label for="phone">M-Pesa phone number</label>
+                <input type="tel" id="phone" name="phone" placeholder="0712345678" inputmode="numeric" autocomplete="tel" required>
+                <p class="hint">You'll get a prompt on this phone to enter your M-Pesa PIN.</p>
+                <p class="hint" id="kes-note"></p>
+                <button type="submit" class="btn" id="pay-btn">Pay with M-Pesa</button>
+                <p class="form-message" id="status" role="status"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="auth-nav.js"></script>
+    <script type="module" src="checkout.js"></script>
+</body>
+</html>

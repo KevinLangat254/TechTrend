@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechTrend | Cart</title>
+    <title>TechTrend | Login</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
    
@@ -19,22 +19,18 @@
                         <span>Login</span>
                 </div>
                     <div class="input_box">
-                        <input type="email" id="email" name="email" class="input-field" required>
-                        <label for="user" class="label">Email address</label>
-                        <i class="bx bx-user icon"></i>
+                        <input type="email" id="email" name="email" class="input-field" autocomplete="email" required>
+                        <label for="email" class="label">Email address</label>
+                        <i class="fas fa-envelope icon"></i>
                     </div>
 
                     <div class="input_box">
-                        <input type="text" id="user" class="input-field" required>
-                        <label for="user" class="label" >Username</label>
-                        <i class="bx bx-user icon"></i>
-                    </div>
-
-                    <div class="input_box">
-                        <input type="password" id="pass" class="input-field" required>
+                        <input type="password" id="pass" name="pass" class="input-field" autocomplete="current-password" required>
                         <label for="pass" class="label">Password</label>
-                        <i class="bx bx-lock-alt icon"></i>
+                        <i class="fas fa-lock icon"></i>
                     </div>
+
+                    <p id="form-message" class="form-message" role="alert"></p>
 
                     <div class="remember-forgot">
                         <div class="remember-me">
@@ -51,8 +47,16 @@
                         <input type="submit" class="input-submit" value="Login">
                     </div>
 
+                    <div class="auth-divider"><span>or</span></div>
+
+                    <div class="input_box">
+                        <button type="button" class="google-btn" id="google-btn">
+                            <i class="fab fa-google"></i> Continue with Google
+                        </button>
+                    </div>
+
                     <div class="register">
-                        <span>Don't have an account? <a href="signup.html">Register</a></span>
+                        <span>Don't have an account? <a href="signup.html" id="register-link">Register</a></span>
                     </div>
                 </div>
                 </div>
@@ -60,21 +64,21 @@
     </div>
     </form>
     
-    <div id="forgot-password-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
-      <div style="background:white; color:black; padding:2em; border-radius:10px; min-width:300px; max-width:90vw;">
+    <div id="forgot-password-modal">
+      <div>
         <h2>Reset Password</h2>
         <form id="forgot-password-form">
           <label for="forgot-email">Enter your email address:</label><br>
-          <input type="email" id="forgot-email" name="forgot-email" required style="width:100%; margin:1em 0; padding:0.5em;">
+          <input type="email" id="forgot-email" name="forgot-email" required>
           <button type="submit" class="input-submit">Send Reset Email</button>
-          <button type="button" id="close-forgot-modal" style="margin-left:1em;">Cancel</button>
+          <button type="button" id="close-forgot-modal">Cancel</button>
         </form>
-        <div id="forgot-password-message" style="margin-top:1em;"></div>
+        <p id="forgot-password-message" class="form-message" role="alert"></p>
       </div>
     </div>
     
-    <script src="script.js" defer></script>
-    <script type="module" src="login.js" defer></script>
-    <script src="forgot-password.js" type="module" defer></script>
+    <script type="module" src="login.js"></script>
+    <script type="module" src="forgot-password.js"></script>
+    <script type="module" src="google-auth.js"></script>
 </body>
 </html>

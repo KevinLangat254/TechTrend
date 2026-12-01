@@ -19,7 +19,7 @@
                     <li><a href="index.html">Login</a></li>
                 </ul>
             </nav>
-            <button class="mobile-menu-btn">☰</button>
+            <button type="button" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
         </div>
     </header>
 
@@ -34,18 +34,17 @@
                 <h3>Order Summary</h3>
                 <div class="summary-details">
                     <p>Subtotal: <span id="subtotal">$0.00</span></p>
-                    <p>Shipping: <span id="shipping">$5.99</span></p>
-                    <p class="total">Total: <span id="total">$5.99</span></p>
+                    <p>Shipping: <span id="shipping">$0.00</span></p>
+                    <p class="total">Total: <span id="total">$0.00</span></p>
                 </div>
-                <a href="checkout.html" class="btn checkout-btn">Proceed to Checkout</a>
+                <a href="checkout.html" class="btn checkout-btn disabled">Proceed to Checkout</a>
             </div>
         </div>
     </main>
 
-    <footer>
-        <!-- Same footer as index.html -->
-    </footer>
+    <footer></footer>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="auth-nav.js"></script>
 </body>
 </html>

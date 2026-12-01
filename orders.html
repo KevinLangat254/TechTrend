@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTrend | My Orders</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">TechTrend</h1>
+            <nav>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+                    <li><a href="index.html">Login</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main class="container checkout-page">
+        <h2>My Orders</h2>
+        <div id="orders-list"><p class="empty-cart-message">Loading your orders…</p></div>
+    </main>
+
+    <footer></footer>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="auth-nav.js"></script>
+    <script type="module" src="orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+*serviceAccount*.json
+
+# Dependencies (anyone can recreate them with npm install)
+node_modules/
+
+# Logs and tool folders
+npm-debug.log*
+firebase-debug.log
+.firebase/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

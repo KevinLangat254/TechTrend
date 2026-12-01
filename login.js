@@ -1,31 +1,33 @@
-// login.js
 import { auth } from './firebase.js';
-import { signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/11.9.0/firebase-auth.js';
+import {
+  signInWithEmailAndPassword,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence
+} from 'https://www.gstatic.com/firebasejs/11.9.0/firebase-auth.js';
+import { friendlyAuthError, getNextPage, showMessage } from './auth-errors.js';
 
+const form = document.getElementById('Login');
+const message = document.getElementById('form-message');
+const submit = form.querySelector('.input-submit');
 
-const loginForm = document.getElementById('Login');
-
-loginForm.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-
-  const email = document.getElementById('email').value;
+  const email = document.getElementById('email').value.trim();
   const password = document.getElementById('pass').value;
+  const remember = document.getElementById('remember').checked;
 
-  if (!email || !password) {
-    alert("Please enter both email and password.");
-    return;
+  if (!email || !password) return showMessage(message, 'Please enter both email and password.');
+
+  submit.disabled = true;
+  try {
+    // "Remember me": persist across browser restarts, otherwise only for this tab session
+    await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage(message, 'Login successful! Redirecting…', 'success');
+    window.location.href = getNextPage();
+  } catch (error) {
+    showMessage(message, friendlyAuthError(error));
+    submit.disabled = false;
   }
-
-  signInWithEmailAndPassword(auth, email, password)
-    .then((userCredential) => {
-      console.log("Login successful:", userCredential.user);
-      alert("Login successful!");
-
-      // ✅ Redirect after successful login
-      window.location.href = 'Home.html'; // Replace with your actual homepage
-    })
-    .catch((error) => {
-      console.error("Login error:", error.message);
-      alert("Login failed: " + error.message);
-    });
 });
